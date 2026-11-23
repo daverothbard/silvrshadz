@@ -240,13 +240,18 @@ window.addEventListener('scroll', revealOnScroll);
 
 applyFilters();
 
-// Random hero image
+// Featured hero image
 var heroEl = document.getElementById('heroImage');
 var heroImg = document.getElementById('heroImg');
 var heroTitle = document.getElementById('heroTitle');
 var heroMeta = document.getElementById('heroMeta');
-var randIdx = Math.floor(Math.random() * allCards.length);
-var randCard = allCards[randIdx];
+// Pick the most recent photo by date
+var randCard = allCards[0];
+for (var i = 1; i < allCards.length; i++) {
+  if (allCards[i].getAttribute('data-date') > randCard.getAttribute('data-date')) {
+    randCard = allCards[i];
+  }
+}
 heroEl.setAttribute('data-src', randCard.getAttribute('data-src'));
 heroEl.setAttribute('data-title', randCard.getAttribute('data-title'));
 heroEl.setAttribute('data-location', randCard.getAttribute('data-location'));
